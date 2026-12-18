@@ -1,0 +1,16 @@
+{
+  "name": "Relay",
+  "image": "node:24-bookworm",
+  "postCreateCommand": "npm ci && npx playwright-core install --with-deps chromium --only-shell && npm test",
+  "waitFor": "postCreateCommand",
+  "postStartCommand": "nohup node server.js > /tmp/relay.log 2>&1 < /dev/null &",
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Relay",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
